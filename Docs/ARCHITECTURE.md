@@ -118,16 +118,196 @@ JARVIS will use a layered memory architecture to provide personalized, contextua
 * Modular implementation.
 * Easy backup and synchronization.
 
-
-
 ## 6. Tool Execution Engine
+
+The Tool Execution Engine is responsible for converting AI decisions into executable actions. It acts as the bridge between the AI Brain and external tools, allowing JARVIS to perform real-world tasks such as file operations, browser automation, API calls, code execution, and system commands.
+
+The engine validates every request, checks user permissions, executes the requested tool, captures the output, and returns the result to the Agent Orchestrator.
+
+### Responsibilities
+
+* Execute local and cloud-based tools.
+* Manage API requests and responses.
+* Perform file system operations.
+* Support browser automation.
+* Execute scripts and commands safely.
+* Handle execution errors and retries.
+* Log tool activity for auditing.
+* Enforce permission-based access control.
+
+### Supported Tools
+
+* File System Tools
+* Browser Automation
+* Git & GitHub
+* Database Connectors
+* REST APIs
+* Terminal Commands
+* MCP Servers
+* Third-party Integrations
+
+### Design Principles
+
+* Secure execution
+* Sandboxed operations
+* Modular tool adapters
+* Extensible architecture
+* Reliable error handling
+
+---
 
 ## 7. Plugin System
 
+The Plugin System enables developers to extend JARVIS without modifying its core architecture. Plugins provide additional capabilities such as integrations with external platforms, custom workflows, enterprise services, and domain-specific tools.
+
+### Responsibilities
+
+* Discover installed plugins.
+* Load and unload plugins dynamically.
+* Register plugin capabilities.
+* Manage plugin permissions.
+* Support version compatibility.
+* Isolate plugin failures.
+
+### Supported Plugin Categories
+
+* Productivity Tools
+* Developer Tools
+* Cloud Services
+* Business Applications
+* Communication Platforms
+* AI Model Extensions
+
+### Design Principles
+
+* Hot-swappable plugins
+* Version compatibility
+* Secure sandboxing
+* Easy installation
+* Independent lifecycle management
+
+---
+
 ## 8. Security Layer
+
+Security is implemented across every layer of the platform to protect user data, system resources, and external integrations.
+
+### Security Features
+
+* User Authentication
+* Role-Based Access Control (RBAC)
+* Multi-Factor Authentication (Future)
+* End-to-End Encryption
+* Secure API Key Management
+* Permission-Based Tool Access
+* Audit Logging
+* Input Validation
+* Rate Limiting
+* Secure Secret Storage
+
+### Design Principles
+
+* Least privilege access
+* Zero-trust security model
+* Secure-by-default architecture
+* Privacy-first design
+* Continuous monitoring
+
+---
 
 ## 9. Data Flow
 
+The following workflow describes how user requests are processed throughout the system.
+
+1. User submits a request through the interface.
+2. API Gateway validates the request.
+3. Agent Orchestrator analyzes user intent.
+4. AI Brain selects the appropriate agent(s).
+5. Memory Engine retrieves relevant context.
+6. Tool Execution Engine executes required tools or APIs.
+7. AI Brain combines all outputs into a final response.
+8. Response is returned to the user.
+9. Conversation and project context are stored in memory (subject to user permissions).
+
+---
+
 ## 10. Technology Stack
 
+### Frontend
+
+* React
+* Next.js
+* TypeScript
+* Tailwind CSS
+
+### Backend
+
+* Node.js
+* Express.js
+
+### AI & Machine Learning
+
+* OpenAI
+* Google Gemini
+* Anthropic Claude
+* Ollama
+
+### Database
+
+* MongoDB
+* Redis (Caching)
+
+### Authentication
+
+* JWT
+* OAuth 2.0
+
+### DevOps & Deployment
+
+* Docker
+* GitHub Actions
+* Vercel
+* Railway / Render
+
+### Monitoring
+
+* Prometheus
+* Grafana
+* Sentry
+
+---
+
 ## 11. Deployment Architecture
+
+JARVIS follows a cloud-native deployment model designed for scalability, reliability, and maintainability.
+
+### Deployment Components
+
+* Client Application (Web/Desktop)
+* API Gateway
+* Backend Services
+* Agent Orchestrator
+* AI Brain
+* Memory Engine
+* Tool Execution Engine
+* Database Cluster
+* External AI Providers
+* Monitoring & Logging Services
+
+### Deployment Goals
+
+* High availability
+* Horizontal scalability
+* Automatic failover
+* Secure communication
+* Continuous deployment
+* Independent service updates
+
+### Future Enhancements
+
+* Kubernetes deployment
+* Multi-region infrastructure
+* Auto-scaling clusters
+* Enterprise self-hosted deployments
+* Edge AI inference support
+
