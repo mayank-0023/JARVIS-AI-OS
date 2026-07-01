@@ -15,7 +15,7 @@ app.use(cors());
 app.use(helmet());
 app.use(express.json());
 app.use(morgan("dev"));
-
+app.use("/api", routes);
 // Root Route
 app.get("/", (req, res) => {
   res.send("🚀 Welcome to JARVIS AI OS");
